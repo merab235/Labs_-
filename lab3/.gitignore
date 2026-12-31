@@ -1,0 +1,19 @@
+# Python virtual environment
+ansible-env/
+venv/
+.venv/
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*token*
+*password*
+
+# Ansible temporary files
+*.retry
+*.log
+
+# macOS
+.DS_Store

@@ -1,0 +1,8 @@
+---
+- name: Configure Caddy web server
+  hosts: web
+  become: yes
+
+  roles:
+    - caddy
+

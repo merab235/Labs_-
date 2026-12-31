@@ -1,0 +1,41 @@
+
+---
+- name: File lifecycle on remote server
+  hosts: web
+  become: yes
+
+  tasks:
+    - name: Create test file
+      ansible.builtin.copy:
+        dest: /tmp/ansible_lab_test.txt
+        content: "Initial content created by Ansible.\n"
+        mode: '0644'
+
+    - name: Read initial content
+      ansible.builtin.command: cat /tmp/ansible_lab_test.txt
+      register: initial_content
+      changed_when: false
+
+    - name: Show initial content
+      ansible.builtin.debug:
+        var: initial_content.stdout
+
+    - name: Change file content before deletion
+      ansible.builtin.copy:
+        dest: /tmp/ansible_lab_test.txt
+        content: "Updated content before deletion.\n"
+        mode: '0644'
+
+    - name: Verify updated content
+      ansible.builtin.command: cat /tmp/ansible_lab_test.txt
+      register: updated_content
+      changed_when: false
+
+    - name: Show updated content
+      ansible.builtin.debug:
+        var: updated_content.stdout
+
+    - name: Delete test file
+      ansible.builtin.file:
+        path: /tmp/ansible_lab_test.txt
+        state: absent
